@@ -105,6 +105,11 @@ export function ScanWorkspace({
           };
         } catch {
           const trimmed = rawText.trim().toLowerCase();
+          if (response.status === 404 || response.status === 405) {
+            throw new Error(
+              "AI scan endpoint (/api/ocr) is unavailable on this host. Redeploy with /api/ocr enabled and GEMINI_API_KEY set, or use Paste / Edit Lines.",
+            );
+          }
           if (
             trimmed.startsWith("<!doctype") ||
             trimmed.startsWith("<html") ||
@@ -115,7 +120,7 @@ export function ScanWorkspace({
             );
           }
           throw new Error(
-            "AI scan server returned an unexpected non-JSON response. Please try again.",
+            `AI scan server returned an unexpected response (HTTP ${response.status}). Check that GEMINI_API_KEY is configured and redeploy.`,
           );
         }
       }
