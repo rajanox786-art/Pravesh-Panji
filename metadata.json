@@ -1,0 +1,6 @@
+{
+  "name": "Pravesh Panji — School Admission Register Digitizer",
+  "description": "Mobile-friendly AI-powered school admission register (प्रवेश पंजी) digitizer with bilingual Hindi/English OCR, inline verification, local storage, Excel CSV export, and JSON backup.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
